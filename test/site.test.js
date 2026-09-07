@@ -31,7 +31,7 @@ test('site assets stay within the 300-line budget', () => {
 
 test('versioned asset references are current and the hero animation stays deterministic', () => {
     const index = readFileSync(join(REPO_ROOT, 'site/index.html'), 'utf8')
-    assert.ok(index.includes('href="/styles.css?v=0.5.2-seo-term"'), 'the page loads the current navigation stylesheet without a stale asset')
+    assert.ok(index.includes('href="/styles.css?v=0.6.0-catalog"'), 'the page loads the current navigation stylesheet without a stale asset')
     const styles = readFileSync(join(REPO_ROOT, 'site/styles.css'), 'utf8')
     assert.match(styles, /@media \(max-width: 760px\)[\s\S]*\.hero-graph \{ display: none; \}/)
     assert.doesNotMatch(styles, /@media \(max-width: 760px\)[\s\S]*#hero-field \{ display: none; \}/)
@@ -64,7 +64,7 @@ test('versioned asset references are current and the hero animation stays determ
 
 test('ecosystem page maps the public stack and keeps benchmark claims scoped', () => {
     const ecosystem = readFileSync(join(REPO_ROOT, 'site/ecosystem.html'), 'utf8')
-    for (const project of ['weavatrix', 'weavatrix-rust', 'weavatrix-refactor', 'weavatrix-online', 'weavatrix-quality', 'weavatrix-seo', 'weavatrix-graph', 'weavatrix-parse', 'weavatrix-scan', 'weavatrix-search', 'weavatrix-search-vector', 'weavatrix-semantic', 'weavatrix-memory', 'weavatrix-git', 'weavatrix-clone', 'weavatrix-lsp', 'weavatrix-edit', 'weavatrix-refactor-plan', 'weavatrix-worktree', 'weavatrix-rust-refactor', 'weavatrix-loom', 'weavatrix-js', 'weavatrix-refactor-js', 'weavatrix-site', 'weavatrix-hosted', 'weavatrix-blocks', 'weavatrix-hosted-enterprise', 'weavatrix-hetero']) {
+    for (const project of ['weavatrix', 'weavatrix-rust', 'weavatrix-refactor', 'weavatrix-online', 'weavatrix-quality', 'weavatrix-seo', 'weavatrix-md', 'weavatrix-graph', 'weavatrix-parse', 'weavatrix-scan', 'weavatrix-search', 'weavatrix-search-vector', 'weavatrix-semantic', 'weavatrix-memory', 'weavatrix-git', 'weavatrix-clone', 'weavatrix-lsp', 'weavatrix-edit', 'weavatrix-refactor-plan', 'weavatrix-worktree', 'weavatrix-rust-refactor', 'weavatrix-loom', 'weavatrix-js', 'weavatrix-refactor-js', 'weavatrix-site', 'weavatrix-hosted', 'weavatrix-blocks', 'weavatrix-hosted-enterprise', 'weavatrix-hetero']) {
         assert.match(ecosystem, new RegExp(`\\b${project}\\b`), `${project} is represented`)
     }
     assert.match(ecosystem, /not universal rankings/i)
@@ -118,7 +118,8 @@ test('the journal matches the site wrap and publishes a scoped MCP catalog artic
 })
 
 const PAGES = ['index.html', 'ecosystem.html', 'blog.html', 'refactor.html', 'hetero.html',
-    'settings.html', 'privacy.html', 'security.html', 'license.html', 'seo.html']
+    'settings.html', 'privacy.html', 'security.html', 'license.html', 'seo.html',
+    'products.html', 'md.html']
 
 function relativeLuminance(hex) {
     const channels = [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16) / 255)
@@ -226,21 +227,105 @@ test('the featured journal entry collapses to one column on a narrow screen', ()
     )
 })
 
-test('primary navigation exposes the ecosystem, blog, and SEO on every product surface', () => {
-    const pages = ['index.html', 'ecosystem.html', 'refactor.html', 'blog.html', 'hetero.html', 'seo.html']
-        .map(name => readFileSync(join(REPO_ROOT, 'site', name), 'utf8'))
-    for (const html of pages) {
-        assert.match(html, /<nav[^>]*aria-label="Primary"/)
-        assert.match(html, /href="\/ecosystem"/)
-        assert.match(html, /href="\/blog"/)
-        assert.match(html, /href="\/seo"/)
+test('primary navigation is identical on every page', () => {
+    // The primary strip must not grow, shrink, or re-prioritize between pages.
+    // Product repos, in-page anchors, and "11 tools" style extras belong in the
+    // body or footer — never in the shared Primary nav.
+    const expected = [
+        { href: '/', text: 'Overview' },
+        { href: '/products', text: 'Products' },
+        { href: '/ecosystem', text: 'Ecosystem' },
+        { href: '/blog', text: 'Blog' },
+        { href: '/hetero', text: 'Research' },
+        { href: 'https://github.com/Weavatrix', text: 'GitHub' },
+    ]
+    const names = ['index.html', 'ecosystem.html', 'refactor.html', 'blog.html', 'hetero.html',
+        'seo.html', 'md.html', 'products.html', 'settings.html',
+        'license.html', 'privacy.html', 'security.html']
+    for (const name of names) {
+        const html = readFileSync(join(REPO_ROOT, 'site', name), 'utf8')
+        const nav = html.match(/<nav[^>]*aria-label="Primary"[\s\S]*?<\/nav>/)
+        assert.ok(nav, `${name} carries the primary navigation`)
+        const links = [...nav[0].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)]
+            .map((m) => ({ href: m[1], text: m[2] }))
+        assert.deepEqual(links, expected, `${name} primary links must match the site-wide strip`)
+        for (const deep of ['/seo', '/refactor', '/md', '#tools', '#research']) {
+            assert.doesNotMatch(nav[0], new RegExp(`href="${deep.replace('#', '\\#')}"`),
+                `${name} must not put ${deep} in the primary nav`)
+        }
+        assert.doesNotMatch(nav[0], /github\.com\/Weavatrix\/weavatrix-/,
+            `${name} GitHub link must stay on the org, not a product repo`)
     }
-    const index = pages[0]
+    const index = readFileSync(join(REPO_ROOT, 'site/index.html'), 'utf8')
     assert.match(index, /class="portal-strip"/)
+    assert.match(index, /Browse the catalog/)
     assert.match(index, /See the whole stack/)
     assert.match(index, /Read the field notes/)
     const styles = readFileSync(join(REPO_ROOT, 'site/styles.css'), 'utf8')
     assert.doesNotMatch(styles, /nav\s*\{\s*display:\s*none/)
+})
+
+test('the product catalog carries all five products and their boundaries', () => {
+    const products = readFileSync(join(REPO_ROOT, 'site/products.html'), 'utf8')
+    assert.match(products, /https:\/\/weavatrix\.com\/og-image-v4\.png/)
+    for (const release of ['Core <small>1.10.0', 'Weavatrix MD <small>0.2.4',
+        'Weavatrix SEO <small>0.6.2', 'Refactor <small>1.0.11', 'Online <small>0.3.2']) {
+        assert.ok(products.includes(release), `${release} is in the catalog`)
+    }
+    for (const anchor of ['id="core"', 'id="md"', 'id="seo"', 'id="refactor"', 'id="online"']) {
+        assert.ok(products.includes(anchor), `${anchor} is addressable from the homepage catalog`)
+    }
+    // The catalog exists to answer "what is this allowed to do" before install,
+    // so the boundary table is the part that must not quietly disappear.
+    assert.match(products, /<th>Local writes<\/th>/)
+    assert.match(products, /<th>Network<\/th>/)
+    assert.match(products, /the generated <code>WEAVATRIX\.md<\/code>/)
+    assert.match(products, /one authorized endpoint/)
+    assert.ok(products.includes('href="/md"'), 'the catalog links to the MD product page')
+    assert.ok(products.includes('href="/seo"'), 'the catalog links to the SEO product page')
+    assert.ok(products.includes('href="/refactor"'), 'the catalog links to the Refactor product page')
+
+    const styles = readFileSync(join(REPO_ROOT, 'site/styles.css'), 'utf8')
+    // Five cards in a two-column grid would leave the last one a half-width
+    // stub, and five homepage tiles need a 3 + 2 row rather than one cramped row.
+    assert.match(styles, /\.product-grid > \.product-card:last-child:nth-child\(odd\) \{ grid-column: 1 \/ -1; \}/)
+    assert.match(styles, /\.product-catalog \{[^}]*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\)/)
+    assert.match(styles, /\.catalog-tile:nth-last-child\(2\),\.catalog-tile:last-child \{ grid-column: span 3; \}/)
+    // Both width queries match a phone and neither adds specificity, so the
+    // tablet 2-up rule has to lose to the phone 1-up rule on source order.
+    assert.ok(styles.indexOf('@media (max-width: 1040px)') < styles.indexOf('@media (max-width: 760px)'),
+        'the tablet catalog breakpoint must be declared before the phone breakpoint')
+    const phone = styles.slice(styles.indexOf('@media (max-width: 760px)'))
+    assert.match(phone, /\.product-grid,\.product-catalog \{ grid-template-columns: 1fr; \}/)
+})
+
+test('MD is a first-class product surface with its CLI, MCP tool, and boundaries', () => {
+    const md = readFileSync(join(REPO_ROOT, 'site/md.html'), 'utf8')
+    const index = readFileSync(join(REPO_ROOT, 'site/index.html'), 'utf8')
+    assert.match(md, /https:\/\/weavatrix\.com\/og-image-v4\.png/)
+    assert.ok(index.includes('href="/md"'), 'the homepage catalog reaches the MD product page')
+    assert.ok(index.includes('Weavatrix MD <small>0.2.4'), 'the homepage shows the published MD release')
+    assert.ok(md.includes('<code>weavatrix_md</code>'), 'the single MCP tool is documented')
+    for (const argument of ['path', 'folder', 'check', 'stdout']) {
+        assert.ok(md.includes(`<code>${argument}</code>`), `the ${argument} tool argument is documented`)
+    }
+    assert.match(md, /cargo install weavatrix-md --locked/)
+    assert.match(md, /npm install -g weavatrix-md/)
+    assert.match(md, /weavatrix-md mcp/)
+    assert.match(md, /weavatrix-md --folder \. --check/)
+    for (const section of ['Database', 'Redis', 'Vault', 'Kafka', 'API']) {
+        assert.ok(md.includes(`<td>${section}</td>`), `${section} is named in the evidence table`)
+    }
+    assert.match(md, /produces → \/ consumes ←/)
+    assert.match(md, /A missing edge is acceptable\. A false edge in committed agent context is not\./)
+    assert.match(md, /never executes repository code, never opens a database, and never prints credentials/)
+    assert.match(md, /never edits <code>AGENTS\.md<\/code> or <code>CLAUDE\.md<\/code>/)
+    assert.match(md, /RabbitMQ, NATS, SQS and runtime maps are out of scope/)
+    assert.match(md, /not Weavatrix Core/)
+    // MD writes exactly one file. Promising anything more would misdescribe the
+    // only product on the site whose install includes a write.
+    assert.match(md, /only file it writes is <code>WEAVATRIX\.md<\/code>/)
+    assert.doesNotMatch(md, /blast radius, owners|LLM-|watcher process/)
 })
 
 test('Refactor is a first-class product surface with the complete tool catalog', () => {
@@ -278,9 +363,12 @@ test('published product versions, MIT licenses, and native benchmark stay curren
     const security = readFileSync(join(REPO_ROOT, 'site/security.html'), 'utf8')
     const refactor = readFileSync(join(REPO_ROOT, 'site/refactor.html'), 'utf8')
     const readme = readFileSync(join(REPO_ROOT, 'README.md'), 'utf8')
-    for (const release of ['Core <small>1.10.0', 'Weavatrix SEO <small>0.6.2', 'Refactor <small>1.0.11', 'Online <small>0.3.2']) {
-        assert.ok(index.includes(release), `${release} is shown on the product grid`)
+    for (const release of ['Core <small>1.10.0', 'Weavatrix MD <small>0.2.4', 'Weavatrix SEO <small>0.6.2',
+        'Refactor <small>1.0.11', 'Online <small>0.3.2']) {
+        assert.ok(index.includes(release), `${release} is shown on the product catalog`)
     }
+    assert.match(index, /One family\. Five public products\./)
+    assert.doesNotMatch(index, /Four public products|All four public packages/)
     assert.match(index, /Search Evidence Graph/)
     assert.match(index, /weavatrix-seo mcp/)
     assert.match(license, /weavatrix-seo/)

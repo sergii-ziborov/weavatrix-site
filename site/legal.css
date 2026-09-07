@@ -11,4 +11,15 @@ ul { padding-left:22px; margin:10px 0; }
 code { font-family:ui-monospace,Consolas,monospace; color:var(--accent2); font-size:14px; }
 pre { margin-top:18px; padding:22px; overflow-x:auto; white-space:pre-wrap; background:var(--panel); border:1px solid var(--line); border-radius:10px; color:var(--muted); font:14px/1.65 ui-monospace,Consolas,monospace; }
 .back { display:inline-block; margin-bottom:28px; font-size:14px; }
+header { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:0 0 28px; flex-wrap:wrap; }
+.mark { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.12em; font-size:16px; color:var(--text); }
+.mark svg { flex:none; }
+.badge { font:11px/1 ui-monospace,Consolas,monospace; letter-spacing:.1em; color:var(--accent2); border:1px solid var(--accent2); border-radius:4px; padding:4px 7px; }
+header nav { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+header nav a { color:var(--muted); font-size:14px; }
+header nav a:hover, header nav a[aria-current="page"] { color:var(--text); }
+@media (max-width:760px) {
+  header nav { flex:0 0 100%; gap:14px; overflow-x:auto; padding-bottom:6px; }
+  header nav a { flex:none; white-space:nowrap; }
+}
 .callout { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; margin:18px 0; }

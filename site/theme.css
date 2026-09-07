@@ -54,6 +54,7 @@
 
 :root[data-theme-resolved="light"] .card:hover,
 :root[data-theme-resolved="light"] .portal-card:hover,
+:root[data-theme-resolved="light"] .catalog-tile:hover,
 :root[data-theme-resolved="light"] .blog-deck a:hover {
   border-color: rgba(91, 70, 229, .42);
   box-shadow: 0 14px 34px rgba(20, 21, 29, .09);
