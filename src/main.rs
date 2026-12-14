@@ -49,7 +49,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     if let Some(preview) = env::var_os("WEAVATRIX_PREVIEW_DIST") {
         let preview = PathBuf::from(preview);
-        app = app.nest("/weavatrix", pages(&preview));
+        app = app
+            .route_service("/weavatrix/", ServeFile::new(preview.join("index.html")))
+            .nest("/weavatrix", pages(&preview));
     }
 
     let app = app
