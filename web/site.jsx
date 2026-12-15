@@ -186,6 +186,14 @@ function AppDetail({ app }) {
       <dl className="method-list">{app.methods.map(([name, description]) =>
         <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
     </section>
+    {app.benchmark && <section id="benchmark"><h2>Benchmark</h2>
+      <p>{app.benchmark.summary}</p>
+      <div className="table-scroll"><table className="bench-table">
+        <thead><tr><th scope="col">Operation</th><th scope="col">Median</th></tr></thead>
+        <tbody>{app.benchmark.rows.map(([operation, result]) => <tr key={operation}>
+          <th scope="row">{operation}</th><td>{result}</td></tr>)}</tbody>
+      </table></div>
+    </section>}
     <section id="privacy"><h2>Privacy</h2>
       {app.slug === 'desktop' ? <>
         <p>The Mac App Store edition opens folders you select on your Mac. It builds and stores the repository graph locally. You can use it without signing in.</p>

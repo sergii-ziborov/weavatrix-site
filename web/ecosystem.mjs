@@ -19,6 +19,14 @@ export const apps = [
       ['MCP', 'Connect a repository to a compatible coding client and query source evidence over stdio.'],
     ],
     pricing: 'MIT source license. Direct distribution is free. The Mac App Store edition is priced at US$2.99 and is in preparation.',
+    benchmark: {
+      summary: 'Bundled Weavatrix JS 0.3.15 over MCP stdio on Apple M4 and Node 22.16.0, against weavatrix-site at 7211fa5. LSP precision was off. This measures the MCP backend lifecycle and requests.',
+      rows: [
+        ['Start the process and initialize, 5 runs', '254.20 ms'],
+        ['Rebuild the same graph, 5 runs', '93.18 ms'],
+        ['Warm get_node for Layout, 50 verified lookups', '0.580 ms'],
+      ],
+    },
     screenshots: [
       ['desktop-graph.webp', 'Weavatrix Desktop showing the Relationships graph of the Weavatrix site repository.'],
       ['desktop-health.webp', 'Weavatrix Desktop showing method health and source locations.'],
