@@ -109,7 +109,7 @@ function Home() {
       <div className="section-title"><h2>Apps and libraries</h2></div>
       <div className="resource-grid">
         {apps.map(app => <a key={app.slug} href={'/' + app.slug}><strong>{app.name}</strong><span>{app.description}</span></a>)}
-        <a href="/libraries"><strong>Weavatrix libraries</strong><span>Browse Git access, graph storage, entity indexing, source edits, clone detection and verification.</span></a>
+        <a href="/libraries"><strong>Weavatrix libraries</strong><span>Browse tools for repository scanning, code search, Git access, graphs, entity indexing, source edits and clone detection.</span></a>
       </div>
     </section>
     <section className="wrap section notes-preview">
@@ -266,7 +266,7 @@ for (const article of journal) {
   await page(article.path, article.title + ' — Weavatrix', article.summary, <Article entry={article}/>, undefined, article)
 }
 await page('/apps', 'Apps — Weavatrix', 'Weavatrix for desktop, iPhone and iPad.', <AppIndex/>)
-await page('/libraries', 'Libraries — Weavatrix', 'Git access, graph storage, entity indexes, edits, clone detection and verification.', <Libraries/>)
+await page('/libraries', 'Libraries — Weavatrix', 'Repository scanning, code search, Git access, graphs, entity indexing, source edits and clone detection.', <Libraries/>)
 for (const app of apps) await page('/' + app.slug, app.name, app.description, <AppDetail app={app}/>)
 await page('/license', 'Licenses — Weavatrix', 'Source licenses and availability for Weavatrix products.', <section className="wrap reading"><h1>Licenses</h1><ul className="legal-list">{products.map(p => <li key={p.slug}><a href={'/' + p.slug}>{p.name}</a><span>{p.license} · {p.availability}</span></li>)}</ul><ul className="legal-list">{apps.map(app => <li key={app.slug}><a href={'/' + app.slug}>{app.name}</a><span>MIT</span></li>)}</ul><p>Earlier tagged releases and third-party dependencies carry their own license notices.</p></section>)
 await page('/privacy', 'Privacy — Weavatrix', 'Privacy on weavatrix.com.', <section className="wrap reading"><h1>Privacy</h1><p>This site serves product information and articles. It has no sign-in, trackers or repository upload. Web infrastructure may log basic request information to operate the site.</p><p>External links take you to services with their own privacy terms.</p></section>)

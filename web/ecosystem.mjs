@@ -2,11 +2,12 @@ const source = (name) => 'https://github.com/sergii-ziborov/' + name
 
 export const libraries = [
   ['Weavatrix Git', 'Read revisions, diffs and file contents from Git. Available as a Rust library, MCP server and native npm package.', 'weavatrix-git'],
+  ['Weavatrix Scan', 'Discover repository files using ignore rules and build a stable manifest with paths, sizes and optional content hashes.', 'weavatrix-scan'],
+  ['Weavatrix Search', 'Search repository contents with literal or regex queries and return matches with line numbers and source offsets within configurable limits.', 'weavatrix-search'],
   ['Weavatrix Graph', 'Store typed graph edges, source spans and provenance, then traverse or serialize the resulting graph.', 'weavatrix-graph'],
   ['Weavatrix Entity Index', 'Resolve typed IDs and aliases using an entity index for Node.js, Bun, browsers and edge runtimes.', 'weavatrix-entity-index'],
   ['Weavatrix Edit', 'Validate and apply disjoint source replacements with UTF-8 boundary checks.', 'weavatrix-edit'],
   ['Weavatrix Clone', 'Find exact and near-duplicate code fragments and review where the matches occur.', 'weavatrix-clone'],
-  ['Weavatrix Quality', 'Connect requirements and changed files to tests, coverage and verification evidence for a specific revision.', 'weavatrix-quality'],
 ].map(([name, description, repo]) => ({ name, description, url: source(repo) }))
 
 export const apps = [
