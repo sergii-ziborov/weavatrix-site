@@ -209,7 +209,7 @@ await page('/', 'Page unavailable — Weavatrix', 'This page is unavailable.', <
 
 await mkdir(output + '/assets', { recursive: true })
 for (const name of ['site.css', 'weavatrix-hero.webp']) await copyFile('web/assets/' + name, output + '/assets/' + name)
-for (const name of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png']) {
+for (const name of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'weavatrix-mark.png']) {
   await copyFile('web/assets/' + name, output + '/assets/' + name)
 }
 const legacy = Object.fromEntries(journal.flatMap(entry => entry.legacy.map(hash => [hash, prefix + entry.path])))
