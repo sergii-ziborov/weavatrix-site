@@ -11,7 +11,7 @@ const domain = 'https://weavatrix.com'
 const output = process.env.WEAVATRIX_OUTPUT || 'dist'
 const prefix = process.env.WEAVATRIX_PATH_PREFIX || ''
 const account = 'https://github.com/sergii-ziborov'
-const byNewest = [...journal].reverse()
+const byNewest = [...journal].sort((a, b) => b.period.localeCompare(a.period))
 const prettyDate = (date) => new Intl.DateTimeFormat('en', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(date))

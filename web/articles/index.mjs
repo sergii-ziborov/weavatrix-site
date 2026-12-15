@@ -85,6 +85,38 @@ const articles = [
     reference: [`${repo}/weavatrix-site/commit/d521880`, 'Four-product site rebuild'],
     alt: ['Four discrete assemblies on a graphite work surface', 'Four square tooling stations with copper details', 'Four instruments placed along a staggered timeline'],
   },
+  {
+    slug: 'compare-git-revisions', period: '2026-07-27', topic: 'Weavatrix Git',
+    title: 'Read a diff with two revisions in view',
+    summary: 'Pin a base and target, review Git paths and object IDs, then connect the changes to source locations and tests.',
+    legacy: [],
+    reference: [`${repo}/weavatrix-git/commit/47bc712b5d3fe4b769085910aade55f2acd35f7d`, 'Initial Weavatrix Git release'],
+    alt: ['Two offset graphite plates etched with different Git trees', 'A narrow shift between matching traces on a measurement scale', 'Two parallel copper tracks meeting at a bright junction'],
+  },
+  {
+    slug: 'verify-package-builds', period: '2026-08-03', topic: 'Packaging',
+    title: 'Test the package you plan to ship',
+    summary: 'Verify the archive, install it in isolation, exercise the real launcher and check what the registry or store accepted.',
+    legacy: [],
+    reference: [`${repo}/weavatrix/commit/27bed59`, 'Revision checks and structured npm pack output'],
+    alt: ['A dark package opened to reveal a copper circuit', 'Small graphite modules arranged for inspection', 'A rectangular instrument with green probes at both ends'],
+  },
+  {
+    slug: 'check-api-contracts', period: '2026-11-23', topic: 'Weavatrix Rust',
+    title: 'Check an API contract against its implementation',
+    summary: 'Follow method and path matches from a versioned contract to router registrations, code and runtime tests.',
+    legacy: [],
+    reference: [`${repo}/weavatrix-rust/commit/f783978`, 'Method mismatches, route precedence and bounded results'],
+    alt: ['Two machined connectors meeting at gold pins', 'A copper junction held between layered graphite frames', 'An amber signal branching into two green paths'],
+  },
+  {
+    slug: 'scope-the-index', period: '2026-08-30', topic: 'Repository evidence',
+    title: 'Choose and explain the scope of an index',
+    summary: 'Give repository and entity queries explicit identities, scopes and revision boundaries so a search result can be checked.',
+    legacy: [],
+    reference: [`${repo}/weavatrix-entity-index/commit/9c9704c5386a98b8c01b81b1fec41480b6dc2167`, 'Initial Weavatrix Entity Index commit'],
+    alt: ['A graphite directory tree across stacked plates', 'A fine mesh filtering copper lines', 'Several illuminated components isolated on a dark assembly'],
+  },
 ]
 
 export const publication = '2026-12-15'
