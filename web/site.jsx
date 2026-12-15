@@ -33,9 +33,9 @@ function Layout({ title, description, path, children, article }) {
       <title>{title}</title><meta name="description" content={description}/>
       {path && <link rel="canonical" href={domain + path}/>}
       {prefix && <meta name="robots" content="noindex"/>}
-      <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+      <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96 256x256" type="image/x-icon"/>
+      <link rel="icon" href="/assets/favicon.png" sizes="96x96" type="image/png"/>
       <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
-      <link rel="icon" sizes="32x32" href="/assets/favicon-32.png" type="image/png"/>
       <link rel="stylesheet" href="/assets/site.css"/>
       <meta property="og:title" content={title}/><meta property="og:description" content={description}/>
       {path && <meta property="og:url" content={domain + path}/>}
@@ -44,6 +44,12 @@ function Layout({ title, description, path, children, article }) {
       <meta property="og:image" content={domain + (article?.images[0].path ?? '/assets/weavatrix-hero.webp')}/>
       <meta name="twitter:card" content="summary_large_image"/>
       <link rel="alternate" type="application/rss+xml" title="Weavatrix Field Notes" href="/blog/feed.xml"/>
+      {path === '/' && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org', '@graph': [
+          { '@type': 'WebSite', url: domain + '/', name: 'Weavatrix' },
+          { '@type': 'Organization', url: domain + '/', name: 'Weavatrix', logo: domain + '/assets/weavatrix-mark.png' },
+        ],
+      }) }}/>}
       {article && <>
         <meta property="article:published_time" content={publication}/>
         <meta property="article:section" content={article.topic}/>
@@ -248,9 +254,10 @@ await page('/', 'Page unavailable — Weavatrix', 'This page is unavailable.', <
 
 await mkdir(output + '/assets', { recursive: true })
 for (const name of ['site.css', 'weavatrix-hero.webp']) await copyFile('web/assets/' + name, output + '/assets/' + name)
-for (const name of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'weavatrix-mark.png']) {
+for (const name of ['favicon.svg', 'favicon-32.png', 'favicon.png', 'apple-touch-icon.png', 'weavatrix-mark.png']) {
   await copyFile('web/assets/' + name, output + '/assets/' + name)
 }
+await copyFile('web/assets/favicon.ico', output + '/favicon.ico')
 const legacy = Object.fromEntries(journal.flatMap(entry => entry.legacy.map(hash => [hash, prefix + entry.path])))
 legacy['search-evidence-graph'] = account + '/weavatrix-seo'
 async function fragmentRedirects(filename, links) {
