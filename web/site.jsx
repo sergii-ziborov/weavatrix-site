@@ -186,6 +186,15 @@ function AppDetail({ app }) {
       <dl className="method-list">{app.methods.map(([name, description]) =>
         <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
     </section>
+    <section id="privacy"><h2>Privacy</h2>
+      {app.slug === 'desktop' ? <>
+        <p>The Mac App Store edition opens folders you select on your Mac. It builds and stores the repository graph locally. You can use it without signing in.</p>
+        <p>If you choose to refresh dependency advisories, the app sends package identifiers and versions to OSV to check for known advisories.</p>
+      </> : <>
+        <p>The app clones repositories over HTTPS and analyzes their contents on your iPhone or iPad. GitHub credentials are stored in Keychain.</p>
+        <a className="text-link" href={app.url + '/blob/main/PRIVACY.md'}>Read the app privacy policy ↗</a>
+      </>}
+    </section>
   </article>
 }
 
