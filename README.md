@@ -1,5 +1,7 @@
 # Weavatrix website
 
+<img src="https://weavatrix.com/assets/weavatrix-mark.png" alt="Weavatrix" width="64" height="64">
+
 Four product pages, a small journal and site policies. React renders the pages
 at build time. Axum serves the files and old URL redirects under Tokio.
 
