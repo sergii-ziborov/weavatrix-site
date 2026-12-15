@@ -12,25 +12,27 @@ export const libraries = [
 
 export const apps = [
   {
-    slug: 'desktop', name: 'Weavatrix Desktop', platform: 'macOS · Windows · Linux',
-    description: 'Open a local Git repository and explore its structure from an Electron workspace.',
+    slug: 'desktop', name: 'Weavatrix Desktop', platform: 'Native Rust app · macOS preview',
+    description: 'See how local services connect, then open a service, module or source file to explore its internal graph.',
     methods: [
-      ['Repository maps', 'Build a local graph and inspect relationships across modules and repositories.'],
-      ['Code analysis', 'Review dependency findings and duplicated source fragments beside the relevant files.'],
-      ['MCP', 'Connect a repository to a compatible coding client and query source evidence over stdio.'],
+      ['Service maps', 'Explore services from several local repositories. Inspect Compose declarations, static HTTP route matches and typed contracts at their source locations.'],
+      ['Modules and towers', 'Open nested diagrams of modules and symbols. Switch to towers to see how the indexed files are distributed.'],
+      ['Repository reports', 'Inspect code health, duplicates, coverage, HTTP endpoints and Git change impact.'],
+      ['MCP', 'Use the native stdio server to query service maps, module maps and repository evidence from your coding client.'],
     ],
-    pricing: 'MIT source license. Direct distribution is free. The Mac App Store edition is priced at US$2.99 and is in preparation.',
+    pricing: 'The native edition is in development. Direct distribution is planned to be free, with a US$2.99 Mac App Store edition.',
     benchmark: {
-      summary: 'Bundled Weavatrix JS 0.3.15 over MCP stdio on Apple M4 and Node 22.16.0, against weavatrix-site at 7211fa5. LSP precision was off. This measures the MCP backend lifecycle and requests.',
+      summary: 'Weavatrix Desktop 0.2.0 at 07b4ec4, native macOS arm64 release build on Apple M4. The bundled example has three small repositories. CLI timing includes process startup, scanning and JSON output. Warm MCP timing measures a request for the cached map over stdio.',
       rows: [
-        ['Start the process and initialize, 5 runs', '254.20 ms'],
-        ['Rebuild the same graph, 5 runs', '93.18 ms'],
-        ['Warm get_node for Layout, 50 verified lookups', '0.580 ms'],
+        ['Build the service map via CLI, 11 runs', '42.90 ms'],
+        ['Read the cached map over MCP, 50 requests', '0.014 ms'],
       ],
     },
     screenshots: [
-      ['desktop-graph.webp', 'Weavatrix Desktop showing the Relationships graph of the Weavatrix site repository.'],
-      ['desktop-health.webp', 'Weavatrix Desktop showing method health and source locations.'],
+      ['desktop-service-map.webp', 'The native Weavatrix Desktop service map shows three example repositories, a data store and source evidence.'],
+      ['desktop-module-map.webp', 'The native Weavatrix Desktop module map shows dependencies between HTTP, model and storage code.'],
+      ['desktop-towers.webp', 'Weavatrix Desktop towers represent the amount of indexed source in each node.'],
+      ['desktop-symbols.webp', 'A source-file drill-down shows functions, call links and their source locations.'],
     ],
   },
   {

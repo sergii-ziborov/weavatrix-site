@@ -196,8 +196,8 @@ function AppDetail({ app }) {
     </section>}
     <section id="privacy"><h2>Privacy</h2>
       {app.slug === 'desktop' ? <>
-        <p>The Mac App Store edition opens folders you select on your Mac. It builds and stores the repository graph locally. You can use it without signing in.</p>
-        <p>If you choose to refresh dependency advisories, the app sends package identifiers and versions to OSV to check for known advisories.</p>
+        <p>The native app analyzes the folders you select on your computer. It keeps graphs in memory and saves your selected folder paths and theme in local preferences.</p>
+        <p>If you run an optional Codex or Claude review, the installed client receives your prompt. MCP clients you connect can request data from the local analysis process.</p>
       </> : <>
         <p>The app clones repositories over HTTPS and analyzes their contents on your iPhone or iPad. GitHub credentials are stored in Keychain.</p>
         <a className="text-link" href={app.url + '/blob/main/PRIVACY.md'}>Read the app privacy policy ↗</a>
