@@ -178,6 +178,10 @@ function AppDetail({ app }) {
     <div className="eyebrow">{app.platform}</div><h1>{app.name}</h1>
     <p className="lead">{app.description}</p><p>{app.pricing}</p>
     {app.url && <a className="text-link" href={app.url}>Source and build instructions ↗</a>}
+    <section><h2>Screenshots</h2>
+      <div className={'app-shots app-shots-' + app.slug}>{app.screenshots.map(([file, alt]) =>
+        <a href={'/assets/' + file} key={file}><img src={'/assets/' + file} alt={alt} loading="lazy" decoding="async"/></a>)}</div>
+    </section>
     <section><h2>What you can do</h2>
       <dl className="method-list">{app.methods.map(([name, description]) =>
         <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
@@ -258,6 +262,9 @@ for (const name of ['favicon.svg', 'favicon-32.png', 'favicon.png', 'apple-touch
   await copyFile('web/assets/' + name, output + '/assets/' + name)
 }
 await copyFile('web/assets/favicon.ico', output + '/favicon.ico')
+for (const app of apps) {
+  for (const [file] of app.screenshots) await copyFile('web/assets/' + file, output + '/assets/' + file)
+}
 const legacy = Object.fromEntries(journal.flatMap(entry => entry.legacy.map(hash => [hash, prefix + entry.path])))
 legacy['search-evidence-graph'] = account + '/weavatrix-seo'
 async function fragmentRedirects(filename, links) {

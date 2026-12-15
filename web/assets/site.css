@@ -157,3 +157,9 @@ section[id],article[id],.legacy-anchor{scroll-margin-top:105px}
   .nav nav{grid-row:2;grid-column:1/-1;flex-wrap:wrap;justify-content:flex-start;column-gap:1rem;row-gap:0;padding:.2rem 0}
   .nav .source{grid-row:1;grid-column:2}
 }
+
+.app-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.app-shots a{display:block}
+.app-shots img{display:block;width:100%;height:auto;border:1px solid var(--border)}
+.app-shots-ios{grid-template-columns:minmax(0,230px) minmax(0,400px);align-items:start}
+@media(max-width:580px){.app-shots-desktop{grid-template-columns:1fr}}

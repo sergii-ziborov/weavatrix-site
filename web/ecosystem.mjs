@@ -18,7 +18,11 @@ export const apps = [
       ['Code analysis', 'Review dependency findings and duplicated source fragments beside the relevant files.'],
       ['MCP', 'Connect a repository to a compatible coding client and query source evidence over stdio.'],
     ],
-    pricing: 'MIT source license. Direct distribution is free. The planned Mac App Store edition is US$2.99.',
+    pricing: 'MIT source license. Direct distribution is free. The Mac App Store edition is priced at US$2.99 and is in preparation.',
+    screenshots: [
+      ['desktop-graph.webp', 'Weavatrix Desktop showing the Relationships graph of the Weavatrix site repository.'],
+      ['desktop-health.webp', 'Weavatrix Desktop showing method health and source locations.'],
+    ],
   },
   {
     slug: 'ios', name: 'Weavatrix for iPhone and iPad', platform: 'iOS · iPadOS',
@@ -29,6 +33,10 @@ export const apps = [
       ['Inspect', 'Read a source snippet from the local checkout and follow the surrounding graph.'],
     ],
     pricing: 'Free and MIT-licensed.',
+    screenshots: [
+      ['iphone-weavatrix.webp', 'The Weavatrix repository library on iPhone.'],
+      ['ipad-weavatrix.webp', 'Weavatrix displaying a repository graph on iPad.'],
+    ],
     url: source('RepoLens'),
   },
 ]
