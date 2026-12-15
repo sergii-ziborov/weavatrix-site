@@ -2,7 +2,8 @@ use std::{env, net::SocketAddr, path::PathBuf};
 
 use axum::{
     Router,
-    http::{HeaderName, HeaderValue, StatusCode},
+    extract::OriginalUri,
+    http::{HeaderName, HeaderValue},
     response::Redirect,
     routing::get,
 };
@@ -26,26 +27,28 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let mut app = Router::new().route("/healthz", get(|| async { "ok\n" }));
-    for (old, new) in [
-        ("/products", "/#products"),
-        ("/ecosystem", "/#products"),
-        ("/weavatrix-rust", "/rust"),
-        ("/cortex-loom", "/cortex"),
-        ("/blog.html", "/blog"),
-        ("/index.html", "/"),
-    ] {
-        app = app.route(old, get(move || async move { Redirect::permanent(new) }));
-    }
-    for removed in [
-        "/seo",
-        "/md",
-        "/online",
-        "/settings",
-        "/n8n",
-        "/dify",
-        "/parsers",
-    ] {
-        app = app.route(removed, get(|| async { StatusCode::GONE }));
+    for line in include_str!("../deploy/redirects.tsv").lines() {
+        let (old, new) = line
+            .split_once('\t')
+            .expect("a path and a redirect destination");
+        for path in [old.to_owned(), format!("{old}/")] {
+            app = app.route(
+                &path,
+                get(move |OriginalUri(uri): OriginalUri| async move {
+                    if let Some(query) = uri.query().filter(|_| new.starts_with('/')) {
+                        let (target, anchor) = new.split_once('#').unwrap_or((new, ""));
+                        let anchor = if anchor.is_empty() {
+                            String::new()
+                        } else {
+                            format!("#{anchor}")
+                        };
+                        Redirect::permanent(&format!("{target}?{query}{anchor}"))
+                    } else {
+                        Redirect::permanent(new)
+                    }
+                }),
+            );
+        }
     }
     if let Some(preview) = env::var_os("WEAVATRIX_PREVIEW_DIST") {
         let preview = PathBuf::from(preview);
@@ -87,6 +90,20 @@ fn pages(directory: &std::path::Path) -> Router {
             route,
             ServeFile::new(directory.join(&route[1..]).join("index.html")),
         );
+    }
+    if let Ok(articles) = std::fs::read_dir(directory.join("blog")) {
+        for article in articles.flatten() {
+            let name = article.file_name();
+            let Some(slug) = name.to_str() else { continue };
+            let index = article.path().join("index.html");
+            if index.is_file()
+                && slug
+                    .bytes()
+                    .all(|byte| byte.is_ascii_lowercase() || byte == b'-')
+            {
+                router = router.route_service(&format!("/blog/{slug}"), ServeFile::new(index));
+            }
+        }
     }
     router.fallback_service(
         ServeDir::new(directory).not_found_service(ServeFile::new(directory.join("404.html"))),

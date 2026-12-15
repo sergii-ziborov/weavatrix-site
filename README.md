@@ -35,3 +35,24 @@ After pointing the domains to this server, issue a certificate for
 and redirect HTTP and www to the canonical HTTPS URL.
 
 The site source is MIT licensed.
+
+### Journal and old URLs
+
+Each Markdown essay lives in `web/articles/` with a metadata record in
+`web/articles/index.mjs`. Build-time checks require at least 2,500 prose words
+and three images per essay. The archive displays historical milestone dates
+and the date the resulting essays were published. React builds the index,
+individual articles, RSS, canonical metadata, and a sitemap with article
+images. The HTML lists the article links without JavaScript.
+
+Path redirects are in `deploy/redirects.tsv`. The home and journal pages use
+small scripts for legacy URL fragments, since browsers omit fragments from
+HTTP requests. Legacy favicon and Apple touch icon URLs still resolve.
+
+### Production TLS
+
+The production virtual host is in `deploy/nginx-https.conf`. The current
+certificate covers the apex and www. Both A records point at the Hetzner
+origin without proxying. Certbot uses the dedicated ACME webroot on port 80
+for renewal while other HTTP traffic redirects to the canonical HTTPS URL.
+The existing server deploy hook reloads Nginx after a successful renewal.

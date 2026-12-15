@@ -44,24 +44,3 @@ export const products = [
     ],
   },
 ]
-
-export const notes = [
-  {
-    id: 'catalog-is-not-context', title: 'Give the agent the tools it needs', topic: 'WEAVATRIX RUST',
-    intro: 'Choose an MCP profile for the task and check the tool list after connecting.',
-    body: 'Use the full profile to explore a repository and choose a smaller profile when you need a specific domain. Start a source lookup with go_to_definition, then use find_references to inspect the call sites. Use Refactor to preview a change across files and inspect the plan before confirming.',
-    link: ['/rust', 'See the native and JavaScript tools'],
-  },
-  {
-    id: 'measured-speed', title: 'What the lookup benchmark measures', topic: 'BENCHMARK',
-    intro: 'The December 2026 run checked one definition and its caller against a pinned Rust checkout.',
-    body: 'On Apple M4, MCP 1.17.20 took a median 71.9 ms from process launch through the first graph result. On the loaded graph, definition and reference lookups took 0.13 ms and 0.32 ms. The standalone 2.17.23 engine built the graph in a median 22.9 ms. The runs used different engine versions and cannot isolate transport overhead.',
-    link: [github('weavatrix') + '/blob/main/docs/benchmarks.md', 'Read the fixture, samples and methodology'],
-  },
-  {
-    id: 'heterogeneous-inference', title: 'Scope a local inference claim', topic: 'WEAVATRIX HETERO',
-    intro: 'A reproducible inference result includes the model, machine, backend and decoding settings.',
-    body: 'Hetero exercises several execution paths across CPU and GPU. Report correctness and timing for the configuration actually exercised. A bit-identical result on one path establishes agreement for that model and fixture.',
-    link: ['/hetero', 'See the runtime and license'],
-  },
-]

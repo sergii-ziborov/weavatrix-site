@@ -1,0 +1,96 @@
+{
+  "Graph orientation": [
+    "graph_stats",
+    "get_node",
+    "get_neighbors",
+    "query_graph",
+    "god_nodes",
+    "shortest_path",
+    "get_community",
+    "list_communities",
+    "module_map",
+    "build_graph"
+  ],
+  "Change impact": [
+    "get_dependents",
+    "change_impact",
+    "select_tests",
+    "verified_change",
+    "prepare_change",
+    "graph_diff"
+  ],
+  "Exact source context": [
+    "search_code",
+    "read_source",
+    "inspect_symbol",
+    "go_to_definition",
+    "find_references",
+    "context_bundle",
+    "map_stacktrace"
+  ],
+  "Health and quality": [
+    "find_duplicates",
+    "find_dead_code",
+    "run_audit",
+    "coverage_map",
+    "hot_path_review",
+    "perf_attribution"
+  ],
+  "APIs and transports": [
+    "list_endpoints",
+    "trace_endpoint",
+    "trace_api_contract"
+  ],
+  "Architecture": [
+    "architecture_inventory",
+    "get_architecture_contract",
+    "verify_architecture",
+    "verify_capabilities",
+    "explain_architecture_violation",
+    "propose_architecture_exception"
+  ],
+  "Local CI": [
+    "ci_restrictions",
+    "ci_protection",
+    "explain_restriction"
+  ],
+  "Git and repositories": [
+    "git_history",
+    "git_read_blob",
+    "cross_repo_git",
+    "git_fetch",
+    "open_repo",
+    "list_known_repos",
+    "rebuild_graph"
+  ],
+  "Native extensions": [
+    "semantic_link"
+  ],
+  "n8n workflows": [
+    "n8n_inventory",
+    "n8n_trace",
+    "n8n_context"
+  ],
+  "Dify apps": [
+    "dify_inventory",
+    "dify_trace",
+    "dify_context"
+  ],
+  "Agent packages": [
+    "agent_inventory",
+    "agent_trace",
+    "agent_context",
+    "agent_change_impact"
+  ],
+  "Mermaid diagrams": [
+    "diagram_inventory",
+    "diagram_trace",
+    "diagram_context"
+  ],
+  "Web3 integration": [
+    "web3_inventory",
+    "web3_trace",
+    "web3_impact",
+    "web3_context"
+  ]
+}

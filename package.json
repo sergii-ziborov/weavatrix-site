@@ -8,6 +8,7 @@
     "test": "npm run build && node --test"
   },
   "dependencies": {
+    "markdown-it": "15.0.3",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },

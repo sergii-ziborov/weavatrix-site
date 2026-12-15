@@ -1,0 +1,18 @@
+[
+  "rename_symbol",
+  "rename_related_symbols",
+  "apply_edit_plan",
+  "rollback_last_apply",
+  "change_signature",
+  "edit_symbol",
+  "bulk_replace",
+  "organize_imports",
+  "move_file",
+  "move_symbol",
+  "delete_readiness",
+  "delete_closure",
+  "remove_duplicates",
+  "extract_duplicate",
+  "extract_window",
+  "share_method_body"
+]
