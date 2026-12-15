@@ -271,6 +271,10 @@ for (const name of ['favicon.svg', 'favicon-32.png', 'favicon.png', 'apple-touch
   await copyFile('web/assets/' + name, output + '/assets/' + name)
 }
 await copyFile('web/assets/favicon.ico', output + '/favicon.ico')
+await mkdir(output + '/assets/articles', { recursive: true })
+for (const article of journal) {
+  for (const { path } of article.images) await copyFile('web' + path, output + path)
+}
 for (const app of apps) {
   for (const [file] of app.screenshots) await copyFile('web/assets/' + file, output + '/assets/' + file)
 }
